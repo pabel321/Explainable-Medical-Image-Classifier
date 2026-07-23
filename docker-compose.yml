@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    command: uvicorn xray_ml.api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_PATH: /app/models/best_model.pt
+      DEVICE: cpu
+    volumes:
+      - ./models:/app/models
+
+  dashboard:
+    build: .
+    command: streamlit run src/xray_ml/app.py --server.address=0.0.0.0 --server.port=8501
+    ports:
+      - "8501:8501"
+    environment:
+      MODEL_PATH: /app/models/best_model.pt
+      DEVICE: cpu
+    volumes:
+      - ./models:/app/models

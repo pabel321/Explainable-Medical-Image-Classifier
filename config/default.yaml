@@ -1,0 +1,15 @@
+seed: 42
+data:
+  root: data
+  image_size: 128
+  batch_size: 64
+  num_workers: 0
+model:
+  name: simple_cnn
+  pretrained: false
+training:
+  epochs: 12
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  patience: 4
+  output_dir: models

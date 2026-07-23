@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Data and trained artifacts
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+reports/figures/*
+!reports/figures/.gitkeep
+*.pt
+*.pth
+*.onnx
+
+# Environment / IDE
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
